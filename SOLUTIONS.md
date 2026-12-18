@@ -46,6 +46,26 @@ Type **green, gold, red, blue** to confirm.
 
 **The Door**: green 4, gold 9, red 2, blue 6 → **4926**.
 
+## 🇪🇸 Spanish version (Respuestas en español)
+
+The code (**4926**) and the puzzles are the same; only the word answers change:
+
+* **Galletas**: bastón = 4, campana = 2, galleta = 1 → **9**
+* **Acertijos de las botas**:
+  1. Alta de joven, bajita de vieja, brilla con una llama → **vela**
+  2. Un muñeco de nieve en pleno verano → **charco** (also accepts "agua", "aguanieve")
+  3. Agujas pero no coso, luces pero no soy lámpara → **árbol de Navidad** (also accepts "árbol", "arbolito", "pino", "abeto")
+* **Carta secreta**: "tantas veces como REYES MAGOS fueron a Belén" → **3**
+
+```
+DEUH OD SXHUWD FRQ          →  ABRE LA PUERTA CON
+ORV DGRUQRV HQ              →  LOS ADORNOS EN
+HVWH RUGHQ:                 →  ESTE ORDEN:
+YHUGH, GRUDGR, URMR, DCXO   →  VERDE, DORADO, ROJO, AZUL
+```
+
+Type **verde, dorado, rojo, azul** ("oro" also works for gold, and English colour words are accepted too).
+
 ## Emergency controls
 
 * **Ctrl + Shift + S** solves whichever puzzle is open.

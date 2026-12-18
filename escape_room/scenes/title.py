@@ -4,7 +4,8 @@ import math
 import pygame
 
 from .. import config as C
-from .. import ui
+from .. import i18n, ui
+from ..i18n import tr
 from ..scene import Scene
 from ..state import GameState
 
@@ -47,12 +48,25 @@ class TitleScene(Scene):
         y = 470
         self.btn_continue = None
         if GameState.has_save():
-            self.btn_continue = ui.Button((cx - 210, y, 420, 78), "Continue saved game", 34, C.GREEN)
+            self.btn_continue = ui.Button((cx - 210, y, 420, 78), tr("title.continue"), 34, C.GREEN)
             y += 100
-        self.btn_new = ui.Button((cx - 210, y, 420, 78), "New Game", 38, C.RED)
-        self.btn_quit = ui.Button((cx - 210, y + 100, 420, 66), "Quit", 30, (70, 80, 110))
+        self.btn_new = ui.Button((cx - 210, y, 420, 78), tr("title.new"), 38, C.RED)
+        self.btn_quit = ui.Button((cx - 210, y + 100, 420, 66), tr("title.quit"), 30, (70, 80, 110))
+        pygame.display.set_caption(f"{tr('title.top')} {tr('title.main')}")
+        self.lang_buttons = []
+        for i, (code, name) in enumerate(i18n.LANGS.items()):
+            active = code == i18n.get_lang()
+            b = ui.Button((cx - 210 + i * 220, y + 190, 200, 56), name, 28,
+                          C.GREEN if active else (45, 50, 75), C.WHITE if active else (170, 175, 195))
+            self.lang_buttons.append((b, code))
 
     def handle_event(self, e):
+        for b, code in self.lang_buttons:
+            if b.clicked(e) and code != i18n.get_lang():
+                self.game.sounds.play("click")
+                i18n.set_lang(code)
+                self.game.replace_all(TitleScene(self.game))
+                return
         if self.btn_continue and self.btn_continue.clicked(e):
             self.game.sounds.play("click")
             self.game.continue_game()
@@ -69,11 +83,13 @@ class TitleScene(Scene):
         draw_winter_landscape(surf, self.t, self.game.snow)
         y = 120 + math.sin(self.t * 1.5) * 6
         ui.star(surf, (C.WIDTH // 2, y - 40), 34, C.GOLD)
-        ui.text(surf, "Escape from", (C.WIDTH // 2, y), 64, C.CREAM, "midtop", serif=True)
-        ui.text(surf, "Santa's Workshop", (C.WIDTH // 2, y + 70), 110, C.GOLD, "midtop", bold=True, serif=True)
-        ui.text(surf, "A Christmas Eve escape room", (C.WIDTH // 2, y + 210), 34, (200, 220, 255), "midtop")
+        ui.text(surf, tr("title.top"), (C.WIDTH // 2, y), 64, C.CREAM, "midtop", serif=True)
+        ui.text(surf, tr("title.main"), (C.WIDTH // 2, y + 70), 110, C.GOLD, "midtop", bold=True, serif=True)
+        ui.text(surf, tr("title.sub"), (C.WIDTH // 2, y + 210), 34, (200, 220, 255), "midtop")
         for b in (self.btn_continue, self.btn_new, self.btn_quit):
             if b:
                 b.draw(surf)
-        ui.text(surf, "F11 fullscreen  ·  F2 pause  ·  F3 mute", (C.WIDTH // 2, C.HEIGHT - 30), 22,
+        for b, _ in self.lang_buttons:
+            b.draw(surf)
+        ui.text(surf, tr("title.keys"), (C.WIDTH // 2, C.HEIGHT - 30), 22,
                 (40, 50, 80), "center", shadow=False)

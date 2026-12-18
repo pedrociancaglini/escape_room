@@ -3,6 +3,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from .base import PuzzleScene
 
 # candy cane = 4, bell = 2, cookie = 1  ->  cookie + cane x bell = 1 + 8 = 9
@@ -19,21 +20,12 @@ ICON = 76
 
 class CookiePuzzle(PuzzleScene):
     pid = "cookies"
-    title = "The Plate of Cookies"
-    instructions = ("A note under the cookies says: \"Only clever elves may have the treat inside the jar!\" "
-                    "Work out what each picture is worth and solve the last line.")
-    hints = [
-        "Start with the first line: three candy canes make 12, so one candy cane is worth...?",
-        "Candy cane = 4, bell = 2, cookie = 1. Now look carefully at the last line's signs!",
-        "Multiplication comes before addition: 1 + (4 × 2) = 9.",
-    ]
     reward = "gold"
-    reward_text = "The cookie jar pops open! Hidden under the cookies is a GOLD ornament with a number on it."
 
     def __init__(self, game):
         super().__init__(game)
         self.input = ui.TextInput((690, 655, 200, 80), max_len=3, placeholder="?", size=44)
-        self.btn = ui.Button((910, 655, 190, 80), "Check", 34, C.RED)
+        self.btn = ui.Button((910, 655, 190, 80), tr("puzzle.check"), 30, C.RED)
         if self.solved:
             self.input.value = ANSWER
             self.input.enabled = False
@@ -49,10 +41,10 @@ class CookiePuzzle(PuzzleScene):
             self.btn.visible = False
             self.complete(0.8)
         elif guess == "10":
-            self.fail("So close! But maths has rules about which sign goes first...")
+            self.fail(tr("cookies.close"))
             self.input.clear()
         else:
-            self.fail(f"{guess}? Not quite... try again!")
+            self.fail(tr("cookies.wrong", g=guess))
             self.input.clear()
 
     def handle_puzzle_event(self, e):
@@ -85,6 +77,6 @@ class CookiePuzzle(PuzzleScene):
                 else:
                     ui.text(surf, tok, (cx, y), 56, C.WHITE, "center", bold=True)
                 x += w
-        ui.text(surf, "Answer:", (670, 695), 34, C.CREAM, "midright")
+        ui.text(surf, tr("cookies.answer"), (670, 695), 34, C.CREAM, "midright")
         self.input.draw(surf, self.shake_offset())
         self.btn.draw(surf)

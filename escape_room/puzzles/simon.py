@@ -5,6 +5,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from .base import PuzzleScene
 
 ROUNDS = [3, 4, 5, 6]
@@ -17,16 +18,7 @@ KEYS = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3,
 
 class SimonPuzzle(PuzzleScene):
     pid = "tree"
-    title = "The Twinkling Tree"
-    instructions = ("The ornaments twinkle in a secret pattern. Watch closely, then click them in the "
-                    "same order. Get through all 4 rounds to make the star shine!")
-    hints = [
-        "Give each person one colour to watch, and say the colours out loud as they flash.",
-        "You can also press the keys 1 to 4 (the numbers under the ornaments).",
-        "A mistake costs nothing: the same pattern is simply shown again. Take your time!",
-    ]
     reward = "red"
-    reward_text = "The star blazes to life and a RED ornament drops from the branches. There's a number painted on it!"
 
     def __init__(self, game):
         super().__init__(game)
@@ -44,7 +36,7 @@ class SimonPuzzle(PuzzleScene):
         self.lit = -1
         self.lit_t = 0.0
         self.pos = 0
-        self.btn = ui.Button((1180, 440, 320, 80), "Start", 36, C.RED)
+        self.btn = ui.Button((1180, 440, 320, 80), tr("tree.start"), 36, C.RED)
 
     def on_solved(self):
         self.mode = "done"
@@ -84,10 +76,10 @@ class SimonPuzzle(PuzzleScene):
                     self.mode = "done"
                     self.complete(1.2)
                 else:
-                    self.say(f"Well done! Round {self.round + 1} coming up...", C.GOLD, 2.0)
+                    self.say(tr("tree.well_done", r=self.round + 1), C.GOLD, 2.0)
                     self.begin_show(1.5)
         else:
-            self.fail("Oops! Wrong ornament. Watch the pattern again...")
+            self.fail(tr("tree.oops"))
             self.begin_show(1.8)
 
     def update_puzzle(self, dt):
@@ -109,7 +101,7 @@ class SimonPuzzle(PuzzleScene):
                 else:
                     self.mode, self.pos = "input", 0
         self.btn.visible = self.mode in ("idle", "input")
-        self.btn.label = "Start" if self.mode == "idle" else "Show again"
+        self.btn.label = tr("tree.start") if self.mode == "idle" else tr("tree.again")
 
     def draw_puzzle(self, surf):
         done = self.mode == "done"
@@ -128,14 +120,11 @@ class SimonPuzzle(PuzzleScene):
             ui.ornament(surf, p, RADIUS, col, lit=lit)
             ui.text(surf, str(i + 1), (p[0], p[1] + RADIUS + 22), 26, (210, 220, 240), "center")
 
-        status = {
-            "idle": "Gather round the screen and press Start when everyone is watching!",
-            "wait": "Get ready...",
-            "show": "Watch carefully...",
-            "input": f"Your turn!\n{self.pos} of {self.length() if self.mode != 'done' else 0} clicked",
-            "done": "The star is shining!",
-        }[self.mode]
-        ui.text(surf, f"Round {min(self.round + 1, len(ROUNDS))} of {len(ROUNDS)}", (110, 360), 40, C.GOLD, bold=True)
+        if self.mode == "input":
+            status = tr("tree.status.input", p=self.pos, n=self.length())
+        else:
+            status = tr(f"tree.status.{self.mode}")
+        ui.text(surf, tr("tree.round", r=min(self.round + 1, len(ROUNDS)), n=len(ROUNDS)), (110, 360), 40, C.GOLD, bold=True)
         for i in range(len(ROUNDS)):
             col = C.GOLD if i < self.round or done else (70, 80, 110)
             ui.star(surf, (130 + i * 60, 440), 22, col)

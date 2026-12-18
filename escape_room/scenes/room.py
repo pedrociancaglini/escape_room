@@ -5,6 +5,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from ..puzzles import (CipherPuzzle, CookiePuzzle, DoorScene, LightsPuzzle, RiddlePuzzle,
                        SimonPuzzle, SliderPuzzle)
 from ..scene import Scene
@@ -21,7 +22,7 @@ class Hotspot:
     def __init__(self, pid, rect, label, scene_cls, visible=None):
         self.pid = pid
         self.rect = pygame.Rect(rect)
-        self.label = label
+        self.label_key = label
         self.scene_cls = scene_cls
         self.visible = visible or (lambda state: True)
 
@@ -37,13 +38,13 @@ class RoomScene(Scene):
         self.garland = []
         self.bg = self._build_background()
         self.hotspots = [
-            Hotspot("presents", (115, 585, 375, 130), "Pile of Presents", SliderPuzzle),
-            Hotspot("cookies", (970, 500, 155, 75), "Plate of Cookies", CookiePuzzle),
-            Hotspot("letter", (1135, 505, 115, 75), "Santa's Letter", CipherPuzzle, lambda s: s.has("letter")),
-            Hotspot("door", (1295, 115, 300, 500), "The Workshop Door", DoorScene),
-            Hotspot("fireplace", (505, 340, 410, 270), "Stockings by the Fireplace", RiddlePuzzle),
-            Hotspot("wreath", (990, 130, 200, 210), "Wreath of Lights", LightsPuzzle),
-            Hotspot("tree", (95, 75, 340, 510), "The Twinkling Tree", SimonPuzzle),
+            Hotspot("presents", (115, 585, 375, 130), "room.presents", SliderPuzzle),
+            Hotspot("cookies", (970, 500, 155, 75), "room.cookies", CookiePuzzle),
+            Hotspot("letter", (1135, 505, 115, 75), "room.letter", CipherPuzzle, lambda s: s.has("letter")),
+            Hotspot("door", (1295, 115, 300, 500), "room.door", DoorScene),
+            Hotspot("fireplace", (505, 340, 410, 270), "room.fireplace", RiddlePuzzle),
+            Hotspot("wreath", (990, 130, 200, 210), "room.wreath", LightsPuzzle),
+            Hotspot("tree", (95, 75, 340, 510), "room.tree", SimonPuzzle),
         ]
 
     # ================================================================= input
@@ -174,7 +175,7 @@ class RoomScene(Scene):
         sign = pygame.Rect(1335, 122, 170, 40)
         pygame.draw.rect(bg, (60, 35, 20), sign, border_radius=6)
         pygame.draw.rect(bg, C.GOLD, sign, 2, border_radius=6)
-        ui.text(bg, "SLEIGH BAY", sign.center, 22, C.GOLD, "center", bold=True)
+        ui.text(bg, tr("room.sign"), sign.center, 22, C.GOLD, "center", bold=True)
         pad = pygame.Rect(1546, 345, 40, 72)
         pygame.draw.rect(bg, (70, 75, 90), pad, border_radius=5)
         for i in range(9):
@@ -283,7 +284,7 @@ class RoomScene(Scene):
         ui.gift(surf, (210, 590, 70, 50), (150, 60, 170), C.GOLD)
 
     def draw_inventory(self, surf, state):
-        ui.text(surf, "Your pocket:", (25, INV_TOP + 55), 28, C.GOLD, "midleft", bold=True)
+        ui.text(surf, tr("room.pocket"), (25, INV_TOP + 55), 28, C.GOLD, "midleft", bold=True)
         for i, key in enumerate(C.ORNAMENT_ORDER):
             center = (265 + i * 100, INV_TOP + 58)
             if state.has(key):
@@ -305,8 +306,8 @@ class RoomScene(Scene):
         else:
             pygame.draw.rect(surf, (85, 75, 70), note, 2, border_radius=6)
             ui.text(surf, "? ? ? ?", note.center, 30, (110, 100, 95), "center", bold=True, shadow=False)
-        ui.text(surf, "Click things in the room to investigate", (C.WIDTH - 25, INV_TOP + 38), 24, C.CREAM, "midright")
-        ui.text(surf, "Esc menu  ·  F2 pause  ·  F11 fullscreen", (C.WIDTH - 25, INV_TOP + 76), 20,
+        ui.text(surf, tr("room.investigate"), (C.WIDTH - 25, INV_TOP + 38), 24, C.CREAM, "midright")
+        ui.text(surf, tr("room.keys"), (C.WIDTH - 25, INV_TOP + 76), 20,
                 (170, 150, 130), "midright")
 
     def draw(self, surf):
@@ -338,10 +339,10 @@ class RoomScene(Scene):
             self.draw_hover(surf, self.hover, st)
         self.draw_inventory(surf, st)
         if self.toast_t > 0:
-            box = pygame.Rect(0, 0, 760, 70)
+            box = pygame.Rect(0, 0, 900, 70)
             box.center = (C.WIDTH // 2, 120)
             ui.panel(surf, box, alpha=int(230 * min(1, self.toast_t)), radius=18)
-            ui.text(surf, "Click on things in the room to investigate!", box.center, 32, C.CREAM, "center", bold=True)
+            ui.text(surf, tr("room.toast"), box.center, 32, C.CREAM, "center", bold=True)
 
     def draw_hover(self, surf, hs, st):
         pulse = 0.5 + 0.5 * math.sin(self.t * 6)
@@ -350,16 +351,17 @@ class RoomScene(Scene):
         surf.blit(overlay, hs.rect.topleft)
         pygame.draw.rect(surf, C.GOLD, hs.rect, 3, border_radius=16)
         if st.is_solved(hs.pid):
-            status, col = "Solved!", (120, 240, 140)
+            status, col = tr("room.solved"), (120, 240, 140)
         else:
-            status, col = "Click to inspect", (210, 220, 240)
+            status, col = tr("room.inspect"), (210, 220, 240)
+        label = tr(hs.label_key)
         f1, f2 = ui.font(30, True), ui.font(22)
-        w = max(f1.size(hs.label)[0], f2.size(status)[0]) + 40
+        w = max(f1.size(label)[0], f2.size(status)[0]) + 40
         tip = pygame.Rect(0, 0, w, 78)
         tip.midbottom = (hs.rect.centerx, hs.rect.top - 8)
         if tip.top < C.HUD_H + 5:
             tip.midtop = (hs.rect.centerx, hs.rect.bottom + 8)
         tip.clamp_ip(pygame.Rect(5, 0, C.WIDTH - 10, C.HEIGHT))
         ui.panel(surf, tip, alpha=235, radius=14)
-        ui.text(surf, hs.label, (tip.centerx, tip.top + 8), 30, C.GOLD, "midtop", bold=True)
+        ui.text(surf, label, (tip.centerx, tip.top + 8), 30, C.GOLD, "midtop", bold=True)
         ui.text(surf, status, (tip.centerx, tip.bottom - 8), 22, col, "midbottom")

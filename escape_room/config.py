@@ -14,6 +14,7 @@ GAME_MINUTES = 60
 HINT_PENALTY_SECONDS = 60
 
 SAVE_FILE = Path(__file__).resolve().parent.parent / "savegame.json"
+SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"
 
 # ---------------------------------------------------------------- colours
 WHITE = (255, 255, 255)

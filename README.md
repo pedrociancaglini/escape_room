@@ -27,6 +27,15 @@ On Windows you can also double-click **`play.bat`**.
 | `--minutes 45` | Change the length of the countdown (default 60). |
 | `--hint-penalty 30` | Seconds removed from the clock per hint (default 60). Use `0` for free hints. |
 | `--mute` | Start with the sound off. **F3** toggles. |
+| `--lang es` | Play in Spanish (`en` for English). |
+
+### 🇪🇸 Español
+
+The game can be played in **English or Spanish**. Pick the language with the **English / Español** buttons on the title screen, or use `--lang es`. The game remembers your choice.
+The riddles and the cipher clue are adapted for Spanish rather than translated word for word: the letter's P.S. refers to the **Reyes Magos** instead of "French hens".
+All the texts are in `escape_room/i18n.py`. Answers are accepted with or without accents.
+
+Para jugar en español: `python main.py --fullscreen --lang es`, o elige **Español** en la pantalla de inicio.
 
 ## How to play
 

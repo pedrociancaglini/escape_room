@@ -5,6 +5,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from .base import PuzzleScene
 
 TILE = 150
@@ -27,20 +28,11 @@ def neighbours(i):
 
 class SliderPuzzle(PuzzleScene):
     pid = "presents"
-    title = "The Pile of Presents"
-    instructions = ("The presents are in a jumble! Slide them into order from 1 to 8, with the gap in the "
-                    "bottom-right corner. Click a present next to the gap, or use the arrow keys.")
-    hints = [
-        "Solve the top row (1, 2, 3) first. After that, never touch it again!",
-        "Next, put 4 and 7 into the left column together, as a pair.",
-        "Finally, rotate the last three presents (5, 6, 8) around the gap until they click into place.",
-    ]
     reward = "letter"
-    reward_text = "Inside the last present you find a sealed LETTER from Santa! It's waiting for you on the table."
 
     def __init__(self, game):
         super().__init__(game)
-        self.btn_shuffle = ui.Button((140, 620, 290, 74), "Shuffle again", 30, (70, 80, 110))
+        self.btn_shuffle = ui.Button((140, 620, 290, 74), tr("slider.shuffle"), 30, (70, 80, 110))
         self.anim = {}
         if self.solved:
             self.board = GOAL[:]
@@ -136,7 +128,7 @@ class SliderPuzzle(PuzzleScene):
                 rect = rect.move(int((fx - rect.x) * k), int((fy - rect.y) * k))
             self.draw_tile(surf, n, rect)
         # goal preview
-        ui.text(surf, "Goal", (1290, 270), 34, C.GOLD, "midtop", bold=True)
+        ui.text(surf, tr("slider.goal"), (1290, 270), 34, C.GOLD, "midtop", bold=True)
         for i, n in enumerate(GOAL):
             r, c = divmod(i, 3)
             cell = pygame.Rect(1200 + c * 60, 320 + r * 60, 60, 60)
@@ -144,5 +136,5 @@ class SliderPuzzle(PuzzleScene):
                 self.draw_tile(surf, n, cell, small=True)
             else:
                 pygame.draw.rect(surf, (35, 22, 15), cell.inflate(-4, -4))
-        ui.text(surf, f"Moves: {self.moves}", (285, 420), 40, C.CREAM, "center", bold=True)
+        ui.text(surf, tr("slider.moves", n=self.moves), (285, 420), 40, C.CREAM, "center", bold=True)
         self.btn_shuffle.draw(surf)

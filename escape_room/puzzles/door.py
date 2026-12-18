@@ -3,6 +3,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from .base import PuzzleScene
 
 KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"]
@@ -13,13 +14,6 @@ DIGIT_KEYS.update({getattr(pygame, f"K_KP{d}"): str(d) for d in range(10)})
 
 class DoorScene(PuzzleScene):
     pid = "door"
-    title = "The Workshop Door"
-    instructions = "A heavy wooden door with a 4-digit keypad. Santa's sleigh is waiting on the other side!"
-    hints = [
-        "Every ornament you find has one digit painted on it. You need all four!",
-        "Santa's letter (hidden inside the pile of presents) tells you the order of the colours.",
-        f"The code is {C.DOOR_CODE}.",
-    ]
 
     def __init__(self, game):
         super().__init__(game)
@@ -31,6 +25,9 @@ class DoorScene(PuzzleScene):
             r, c = divmod(i, 3)
             color = {"C": (150, 60, 40), "OK": C.GREEN}.get(k, (60, 70, 100))
             self.buttons.append((ui.Button((632 + c * 118, 370 + r * 96, 100, 82), k, 40, color), k))
+
+    def hint_list(self):
+        return [h.format(code=C.DOOR_CODE) for h in self.hints]
 
     def press(self, k):
         if self.check_t is not None or self.open_t is not None:
@@ -52,7 +49,7 @@ class DoorScene(PuzzleScene):
             self.game.state.mark_solved(self.pid)
             self.open_t = 0.0
         else:
-            self.fail("WRONG CODE! The lock buzzes angrily.")
+            self.fail(tr("door.wrong"))
             self.code = ""
 
     def gm_solve(self):
@@ -104,7 +101,7 @@ class DoorScene(PuzzleScene):
     def draw_clues(self, surf):
         box = pygame.Rect(1110, 245, 400, 470)
         ui.panel(surf, box, alpha=200, radius=18)
-        ui.text(surf, "Your clues", (box.centerx, box.top + 15), 34, C.GOLD, "midtop", bold=True)
+        ui.text(surf, tr("door.clues"), (box.centerx, box.top + 15), 34, C.GOLD, "midtop", bold=True)
         for i, key in enumerate(C.ORNAMENT_ORDER):
             cx = box.left + 100 + (i % 2) * 200
             cy = box.top + 130 + (i // 2) * 140
@@ -113,7 +110,7 @@ class DoorScene(PuzzleScene):
             else:
                 pygame.draw.circle(surf, (90, 95, 120), (cx, cy), 50, 3)
                 ui.text(surf, "?", (cx, cy), 50, (110, 115, 140), "center", bold=True)
-        ui.text(surf, "Santa's order:", (box.centerx, box.top + 345), 26, C.CREAM, "midtop")
+        ui.text(surf, tr("door.order"), (box.centerx, box.top + 345), 26, C.CREAM, "midtop")
         if self.game.state.has("order"):
             ui.item(surf, "order", (box.centerx, box.top + 420), 80)
         else:
@@ -126,7 +123,7 @@ class DoorScene(PuzzleScene):
         disp = DISPLAY.inflate(-40, -20).move(self.shake_offset(), 0)
         pygame.draw.rect(surf, (10, 25, 15), disp, border_radius=10)
         if self.open_t is not None:
-            ui.text(surf, "OPEN", disp.center, 60, (90, 255, 120), "center", bold=True, mono=True)
+            ui.text(surf, tr("door.open"), disp.center, 60, (90, 255, 120), "center", bold=True, mono=True)
         else:
             for i in range(4):
                 ch = self.code[i] if i < len(self.code) else "_"

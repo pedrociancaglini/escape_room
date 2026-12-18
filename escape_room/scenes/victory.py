@@ -6,6 +6,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from ..scene import Scene
 
 
@@ -45,17 +46,17 @@ class VictoryScene(Scene):
         self.time_left = st.time_left
         self.hints = st.hints_used
         self.elapsed = st.elapsed
-        self.btn = ui.Button((C.WIDTH // 2 - 200, 790, 400, 74), "Back to title", 32, (70, 80, 110))
+        self.btn = ui.Button((C.WIDTH // 2 - 200, 790, 400, 74), tr("victory.back"), 32, (70, 80, 110))
         rnd = random.Random()
         self.confetti = [[rnd.uniform(0, C.WIDTH), rnd.uniform(-C.HEIGHT, 0), rnd.uniform(60, 160),
                           rnd.choice([C.RED, C.GREEN, C.GOLD, C.BLUE, C.WHITE]), rnd.uniform(0, 6)]
                          for _ in range(140)]
         if self.time_left > 15 * 60:
-            self.rating = "LEGENDARY! Santa wants to hire you all as Head Elves!"
+            self.rating = tr("victory.legendary")
         elif self.time_left > 0:
-            self.rating = "You did it with time to spare. Christmas is saved!"
+            self.rating = tr("victory.good")
         else:
-            self.rating = "A little late... but Santa waited for you. Christmas is saved!"
+            self.rating = tr("victory.late")
 
     def handle_event(self, e):
         if self.t > 2 and self.btn.clicked(e):
@@ -85,17 +86,17 @@ class VictoryScene(Scene):
         for cx, cy, col, _, ph in [(c[0], c[1], c[3], c[2], c[4]) for c in self.confetti]:
             w = int(6 + 4 * math.sin(ph))
             pygame.draw.rect(surf, col, (int(cx), int(cy), max(2, w), 10))
-        ui.text(surf, "YOU ESCAPED!", (520, 120), 110, C.GOLD, "midtop", bold=True, serif=True)
-        ui.text(surf, "Merry Christmas!", (520, 255), 64, C.CREAM, "midtop", serif=True)
+        ui.text(surf, tr("victory.title"), (520, 120), 110, C.GOLD, "midtop", bold=True, serif=True)
+        ui.text(surf, tr("victory.merry"), (520, 255), 64, C.CREAM, "midtop", serif=True)
         box = pygame.Rect(120, 380, 800, 300)
         ui.panel(surf, box, alpha=210)
         if self.time_left >= 0:
-            t_line = f"Time left on the clock:  {ui.format_time(self.time_left)}"
+            t_line = tr("victory.time_left", t=ui.format_time(self.time_left))
         else:
-            t_line = f"Overtime:  +{ui.format_time(self.time_left)}"
+            t_line = tr("victory.overtime", t=ui.format_time(self.time_left))
         ui.text(surf, t_line, (box.left + 40, box.top + 35), 38, C.WHITE, bold=True)
-        ui.text(surf, f"Total time played:  {ui.format_time(self.elapsed)}", (box.left + 40, box.top + 95), 32, C.CREAM)
-        ui.text(surf, f"Hints used:  {self.hints}", (box.left + 40, box.top + 145), 32, C.CREAM)
+        ui.text(surf, tr("victory.total", t=ui.format_time(self.elapsed)), (box.left + 40, box.top + 95), 32, C.CREAM)
+        ui.text(surf, tr("victory.hints", n=self.hints), (box.left + 40, box.top + 145), 32, C.CREAM)
         ui.paragraph(surf, self.rating, (box.left + 40, box.top + 200, box.width - 80, 60), 28, C.GOLD, bold=True)
         if self.t > 2:
             self.btn.draw(surf)

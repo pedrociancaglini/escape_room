@@ -3,22 +3,16 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from .base import PuzzleScene
 
-# (riddle, accepted answers after ui.normalize(), hints)
-RIDDLES = [
-    ("I'm tall when I'm young and short when I'm old. On Christmas Eve I glow with a tiny flame. What am I?",
-     {"candle", "candles"},
-     ["Something on the dinner table that slowly melts while it burns...", "It starts with C and has 6 letters."]),
-    ("What do you call a snowman in July?",
-     {"puddle", "puddleofwater", "water", "slush"},
-     ["What happens to snow when it gets hot?", "It's what you jump into with rubber boots: P _ _ _ _ _"]),
-    ("What do elves learn at school?",
-     {"elfabet", "elfabet", "elphabet", "alphabet", "elfalphabet", "alfabet"},
-     ["It's a pun! What is the very first thing every child learns at school?", "The ELF-A-BET (like the alphabet, but for elves)!"]),
-]
 STOCKING_X = [560, 800, 1040]
 STOCKING_COLORS = [C.RED, C.GREEN, C.RED]
+
+
+def riddles():
+    """[(riddle, accepted answers after ui.normalize(), hints)] in the current language."""
+    return tr("fireplace.riddles")
 
 
 def draw_stocking(surf, x, y, color, filled, highlight=False):
@@ -37,15 +31,12 @@ def draw_stocking(surf, x, y, color, filled, highlight=False):
 
 class RiddlePuzzle(PuzzleScene):
     pid = "fireplace"
-    title = "Stockings by the Fireplace"
-    instructions = "Each stocking has a riddle pinned to it. Answer all three riddles to fill the stockings!"
     reward = "blue"
-    reward_text = "Something heavy drops into the last stocking: a BLUE ornament with a number on it!"
 
     def __init__(self, game):
         super().__init__(game)
-        self.input = ui.TextInput((520, 650, 420, 80), max_len=22, placeholder="Your answer...", size=40)
-        self.btn = ui.Button((960, 650, 190, 80), "Check", 34, C.RED)
+        self.input = ui.TextInput((520, 650, 420, 80), max_len=22, placeholder=tr("puzzle.your_answer"), size=40)
+        self.btn = ui.Button((960, 650, 210, 80), tr("puzzle.check"), 32, C.RED)
         if self.solved:
             self.input.enabled = False
             self.btn.visible = False
@@ -53,34 +44,34 @@ class RiddlePuzzle(PuzzleScene):
     @property
     def index(self):
         if self.solved:
-            return len(RIDDLES)
+            return len(riddles())
         return self.game.state.progress.get(self.pid, 0)
 
     def hint_key(self):
-        return f"{self.pid}{min(self.index, len(RIDDLES) - 1)}"
+        return f"{self.pid}{min(self.index, len(riddles()) - 1)}"
 
     def hint_list(self):
-        return RIDDLES[min(self.index, len(RIDDLES) - 1)][2]
+        return riddles()[min(self.index, len(riddles()) - 1)][2]
 
     def check(self):
         guess = ui.normalize(self.input.value)
         if not guess:
             return
-        if guess in RIDDLES[self.index][1]:
+        if guess in riddles()[self.index][1]:
             self.input.clear()
             nxt = self.index + 1
             self.game.state.progress[self.pid] = nxt
             self.hint_view = None
-            if nxt == len(RIDDLES):
+            if nxt == len(riddles()):
                 self.input.enabled = False
                 self.btn.visible = False
                 self.complete(0.8)
             else:
                 self.game.sounds.play("correct")
-                self.say("Correct! On to the next stocking...", C.GOLD)
+                self.say(tr("riddle.correct"), C.GOLD)
                 self.game.state.save()
         else:
-            self.fail(f"\"{self.input.value.strip()}\" doesn't fit... try again!")
+            self.fail(tr("riddle.wrong", a=self.input.value.strip()))
             self.input.clear()
 
     def handle_puzzle_event(self, e):
@@ -99,12 +90,12 @@ class RiddlePuzzle(PuzzleScene):
                 ui.check_badge(surf, (x + 60, 290), 18)
         box = pygame.Rect(260, 440, 1080, 185)
         ui.panel(surf, box, (60, 40, 25), 210, C.GOLD, 20, 3)
-        if idx < len(RIDDLES):
-            ui.text(surf, f"Riddle {idx + 1} of {len(RIDDLES)}", (box.left + 24, box.top + 10), 24, C.GOLD, bold=True)
-            ui.paragraph(surf, RIDDLES[idx][0], (box.left + 50, box.top + 48, box.width - 100, 130), 38,
+        if idx < len(riddles()):
+            ui.text(surf, tr("riddle.n", i=idx + 1, n=len(riddles())), (box.left + 24, box.top + 10), 24, C.GOLD, bold=True)
+            ui.paragraph(surf, riddles()[idx][0], (box.left + 50, box.top + 48, box.width - 100, 130), 38,
                          C.CREAM, align="center", serif=True)
         else:
-            ui.text(surf, "All the stockings are full!", box.center, 46, C.GOLD, "center", bold=True, serif=True)
+            ui.text(surf, tr("riddle.full"), box.center, 46, C.GOLD, "center", bold=True, serif=True)
         if not self.solved:
             self.input.draw(surf, self.shake_offset())
             self.btn.draw(surf)

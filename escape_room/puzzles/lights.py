@@ -5,6 +5,7 @@ import pygame
 
 from .. import config as C
 from .. import ui
+from ..i18n import tr
 from .base import PuzzleScene
 
 N = 8
@@ -17,20 +18,11 @@ BULB_COLORS = [C.RED, C.GOLD, C.GREEN, C.BLUE] * 2
 
 class LightsPuzzle(PuzzleScene):
     pid = "wreath"
-    title = "The Wreath of Lights"
-    instructions = ("Clicking a bulb flips it AND its two neighbours (on turns off, off turns on). "
-                    "Light up all 8 bulbs to wake the wreath!")
-    hints = [
-        "Clicking the same bulb twice undoes it, and the order of clicks doesn't matter.",
-        "Only 3 clicks are needed. Press Reset and think before you click!",
-        "Reset, then click the bulbs at 12 o'clock, at about half past 4, and at about half past 7.",
-    ]
     reward = "green"
-    reward_text = "The wreath glows brightly and a GREEN ornament rolls out from behind the bow!"
 
     def __init__(self, game):
         super().__init__(game)
-        self.btn_reset = ui.Button((1230, 640, 250, 74), "Reset", 32, (70, 80, 110))
+        self.btn_reset = ui.Button((1230, 640, 250, 74), tr("wreath.reset"), 32, (70, 80, 110))
         self.reset()
         if self.solved:
             self.on = [True] * N
@@ -108,6 +100,6 @@ class LightsPuzzle(PuzzleScene):
                 pygame.draw.circle(surf, (50, 52, 62), (int(x), int(y)), BULB_R)
                 pygame.draw.circle(surf, (85, 88, 100), (int(x - 12), int(y - 12)), 7)
             pygame.draw.circle(surf, (20, 20, 30), (int(x), int(y)), BULB_R, 3)
-        ui.text(surf, f"Lit: {sum(self.on)} / {N}", (1230, 420), 40, C.GOLD, bold=True)
-        ui.text(surf, f"Clicks: {self.moves}", (1230, 480), 34, C.CREAM)
+        ui.text(surf, tr("wreath.lit", n=sum(self.on), t=N), (1230, 420), 40, C.GOLD, bold=True)
+        ui.text(surf, tr("wreath.clicks", n=self.moves), (1230, 480), 34, C.CREAM)
         self.btn_reset.draw(surf)

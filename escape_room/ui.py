@@ -5,6 +5,7 @@ image files to manage.
 """
 import math
 import random
+import unicodedata
 
 import pygame
 
@@ -387,9 +388,19 @@ class TextInput:
         self.value = ""
 
 
+ARTICLES = ("a", "an", "the", "el", "la", "los", "las", "un", "una", "unos", "unas")
+
+
+def answer_words(answer):
+    """Lower-case words without accents or punctuation."""
+    plain = unicodedata.normalize("NFKD", answer.lower())
+    plain = "".join(ch for ch in plain if not unicodedata.combining(ch))
+    return "".join(ch if ch.isalnum() else " " for ch in plain).split()
+
+
 def normalize(answer):
-    """Lower-case letters and digits only, leading 'a/an/the' removed."""
-    words = "".join(ch if ch.isalnum() else " " for ch in answer.lower()).split()
-    while words and words[0] in ("a", "an", "the"):
+    """Letters and digits only, no accents, leading articles removed."""
+    words = answer_words(answer)
+    while words and words[0] in ARTICLES:
         words.pop(0)
     return "".join(words)

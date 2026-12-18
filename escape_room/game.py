@@ -2,14 +2,18 @@
 import pygame
 
 from . import config as C
-from . import ui
+from . import i18n, ui
+from .i18n import tr
 from .effects import Snow
 from .sound import SoundBank
 from .state import GameState
 
 
 class Game:
-    def __init__(self, fullscreen=False, mute=False):
+    def __init__(self, fullscreen=False, mute=False, lang=None):
+        i18n.load_pref()
+        if lang:
+            i18n.set_lang(lang)
         pygame.mixer.pre_init(44100, -16, 2, 512)
         pygame.init()
         flags = pygame.SCALED | pygame.RESIZABLE
@@ -163,7 +167,7 @@ class Game:
         bar.fill((5, 10, 25, 215))
         surf.blit(bar, (0, 0))
         pygame.draw.line(surf, C.GOLD, (0, C.HUD_H), (C.WIDTH, C.HUD_H), 2)
-        ui.text(surf, "Santa's Workshop  ·  Christmas Eve", (24, C.HUD_H // 2), 26, C.CREAM, "midleft", serif=True)
+        ui.text(surf, tr("hud.place"), (24, C.HUD_H // 2), 26, C.CREAM, "midleft", serif=True)
         t = self.state.time_left
         ticks = pygame.time.get_ticks()
         if t >= 0:
@@ -171,12 +175,12 @@ class Game:
                 col = C.WHITE
             else:
                 col = C.RED if (ticks // 500) % 2 else C.GOLD
-            label = "Sleigh leaves in " + ui.format_time(t)
+            label = tr("hud.time", t=ui.format_time(t))
         else:
             col = (255, 90, 90)
-            label = "OVERTIME  +" + ui.format_time(t)
+            label = tr("hud.overtime", t=ui.format_time(t))
         ui.text(surf, label, (C.WIDTH // 2, C.HUD_H // 2), 40, col, "center", bold=True)
-        right = f"Puzzles {self.state.puzzles_solved}/{len(C.PUZZLE_IDS)}    Hints {self.state.hints_used}"
+        right = tr("hud.progress", n=self.state.puzzles_solved, total=len(C.PUZZLE_IDS), h=self.state.hints_used)
         if self.sounds.muted:
-            right = "MUTED    " + right
+            right = tr("hud.muted") + "    " + right
         ui.text(surf, right, (C.WIDTH - 24, C.HUD_H // 2), 26, C.CREAM, "midright")
