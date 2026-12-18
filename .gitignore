@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+savegame.json
+.venv/
+venv/
+.vscode/
+.idea/
