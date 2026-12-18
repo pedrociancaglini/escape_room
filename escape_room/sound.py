@@ -85,6 +85,8 @@ class SoundBank:
             self.sounds["unlock"] = self._render(
                 [(N["G4"], 0.12), (N["C5"], 0.12), (N["E5"], 0.12), (N["G5"], 0.12), (N["C6"], 0.7)], 0.3)
             self.sounds["dong"] = self._render([(196.0, 1.2), (196.0, 1.2), (196.0, 1.6)], 0.4, "bell", 2.5)
+            for n in ("C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"):
+                self.sounds[f"piano_{n}"] = self._render([(N[n], 0.7)], 0.32, "bell", 3.5)
             beat = 0.21
             self.sounds["jingle"] = self._render([(N[n], b * beat) for n, b in JINGLE], 0.28, "bell", 2.2)
         except pygame.error:

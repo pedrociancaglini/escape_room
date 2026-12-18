@@ -2,9 +2,9 @@
 
 A Christmas escape room you play together on one computer. It's made for a projector or TV on Christmas Eve.
 
-> *It's Christmas Eve, 11:00 PM. The elves went home and accidentally locked you inside Santa's Workshop.
-> The sleigh leaves at **midnight**, and it's parked right behind the workshop door.
-> Solve the puzzles, collect the clues and open the door before the clock strikes twelve!*
+> *It's Christmas Eve, 10:30 PM. The elves went home and accidentally locked you inside Santa's Workshop.
+> The sleigh leaves at **midnight**, and to reach it you must get through **three rooms**.
+> Solve the puzzles, collect the clues and open each door before the clock strikes twelve!*
 
 All graphics and sounds are generated in code, so there are no asset files to download.
 
@@ -24,7 +24,7 @@ On Windows you can also double-click **`play.bat`**.
 | Option | What it does |
 |---|---|
 | `--fullscreen` | Start in fullscreen (best for the projector). **F11** toggles at any time. |
-| `--minutes 45` | Change the length of the countdown (default 60). |
+| `--minutes 45` | Change the length of the countdown (default 90). |
 | `--hint-penalty 30` | Seconds removed from the clock per hint (default 60). Use `0` for free hints. |
 | `--mute` | Start with the sound off. **F3** toggles. |
 | `--lang es` | Play in Spanish (`en` for English). |
@@ -41,12 +41,17 @@ Para jugar en español: `python main.py --fullscreen --lang es`, o elige **Espa�
 
 * Click objects in the workshop (the tree, the wreath, the fireplace, the cookies, the presents...) to open their puzzles.
 * Every puzzle you solve gives you a **clue**. Collected clues appear in **your pocket** at the bottom of the screen.
-* When you think you know the code, go to **the workshop door**.
+* Each room ends with a lock (a door or the sleigh). Open it to move on to the next room.
 * Stuck? Each puzzle has 3 hints, revealed one at a time. **Each hint costs 1 minute.** Click the hint box to look at earlier hints again.
 * If the clock reaches midnight, Santa gives you extra time and the timer counts your overtime, so you can always finish.
 
-The 6 puzzles: a colour-memory game, a "lights out" wreath, picture maths, Christmas riddles, a sliding puzzle, and a secret code with a decoder wheel.
-Plan on **30–60 minutes** for a family group.
+| Room | Puzzles | Exit |
+|---|---|---|
+| 1. Santa's Workshop | colour-memory tree, "lights out" wreath, picture maths, riddles, sliding presents, secret letter with a decoder wheel | 4-digit keypad door |
+| 2. The Toy Factory | candy-machine pipes, music box (read sheet music and play the piano), logic order board, 5 hidden candy canes | symbol-dial lock |
+| 3. The Reindeer Stable | reindeer order from clues, water jugs (measure 4 litres), memory cards | sleigh launch panel |
+
+Plan on **60–90 minutes** for a family group. Progress is shown in the top bar (room and puzzles).
 
 ## Keys
 

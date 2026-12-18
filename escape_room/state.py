@@ -15,6 +15,7 @@ class GameState:
     hints_used: int = 0
     progress: dict = field(default_factory=dict)    # partial puzzle progress
     time_up_shown: bool = False
+    room: int = 0
     finished: bool = False
 
     # ------------------------------------------------------------ queries
@@ -25,8 +26,12 @@ class GameState:
         return item in self.inventory
 
     @property
+    def room_puzzles(self):
+        return C.ROOM_PUZZLES[min(self.room, len(C.ROOM_PUZZLES) - 1)]
+
+    @property
     def puzzles_solved(self):
-        return sum(1 for p in C.PUZZLE_IDS if p in self.solved)
+        return sum(1 for p in self.room_puzzles if p in self.solved)
 
     # ------------------------------------------------------------ changes
     def mark_solved(self, pid, reward=None):

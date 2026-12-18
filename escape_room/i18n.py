@@ -45,7 +45,8 @@ STRINGS = {
             "Santa's sleigh leaves at MIDNIGHT, and it is parked right behind the workshop door. "
             "If the door isn't open in time, the presents can't be loaded and Christmas will be ruined!\n\n"
             "Search the workshop, solve the puzzles, collect the clues and unlock the door "
-            "before the clock strikes twelve. Work together: every brain counts!"),
+            "before the clock strikes twelve. Rumour has it you'll need to get through THREE rooms to reach the sleigh. "
+            "Work together: every brain counts!"),
         "intro.start": "Start the clock!",
         "intro.skip": "(click to skip)",
         # overlays
@@ -238,7 +239,8 @@ STRINGS = {
             "El trineo de Papá Noel sale a MEDIANOCHE y está justo detrás de la puerta del taller. "
             "Si la puerta no se abre a tiempo, no se podrán cargar los regalos ¡y la Navidad se arruinará!\n\n"
             "Exploren el taller, resuelvan los acertijos, reúnan las pistas y abran la puerta "
-            "antes de que el reloj marque las doce. ¡Trabajen en equipo: todas las cabezas cuentan!"),
+            "antes de que el reloj marque las doce. Dicen que hay que atravesar TRES salas para llegar al trineo. "
+            "¡Trabajen en equipo: todas las cabezas cuentan!"),
         "intro.start": "¡Que corra el reloj!",
         "intro.skip": "(clic para saltar)",
         "pause.title": "Pausa",
@@ -398,6 +400,322 @@ STRINGS = {
         "victory.back": "Volver al inicio",
     },
 }
+
+
+# ---------------------------------------------------------------- rooms 2 and 3
+MORE = {
+    # ================================================================ ENGLISH
+    "en": {
+        "hud.progress": "Room {room}/{rooms}  ·  Puzzles {n}/{total}  ·  Hints {h}",
+        "reward.close": "Click to continue",
+        "transition.enter": "Go in!",
+        "transition.room": "Room {n} of {total}",
+        "room0.name": "Santa's Workshop",
+        "room0.toast": "Click on things in the room to investigate!",
+        "room1.name": "The Toy Factory",
+        "room1.intro": (
+            "The workshop door swings open... but it doesn't lead to the sleigh! Behind it is the TOY FACTORY, "
+            "full of machines, conveyor belts and half-finished toys. At the far end there's another door, "
+            "with a strange lock made of coloured symbols.\n\n"
+            "Search the factory and fix the machines... and keep your eyes peeled: the elves have hidden "
+            "5 CANDY CANES somewhere in this room!"),
+        "room1.toast": "Explore the factory... and find the 5 hidden candy canes!",
+        "room1.exit": "The Exit Door",
+        "room1.pipes": "The Candy Machine",
+        "room1.orders": "The Order Board",
+        "room1.piano": "The Music Box Piano",
+        "room1.board": "ORDERS",
+        "room1.sign": "STABLE",
+        "room1.canes": "Candy canes: {n}/{total}",
+        "room2.name": "The Reindeer Stable",
+        "room2.intro": (
+            "You made it to the REINDEER STABLE! Santa's sleigh is right there, loaded with presents... "
+            "but nothing is ready: the reindeer aren't harnessed, they're thirsty, and the sleigh's "
+            "launch panel is locked.\n\nGet everything ready and take off before midnight!"),
+        "room2.toast": "Get the reindeer and the sleigh ready for take-off!",
+        "room2.sleigh": "Santa's Sleigh",
+        "room2.jugs": "The Water Trough",
+        "room2.memory": "The Letter Box",
+        "room2.reindeer": "The Reindeer Harness",
+        "room2.letters": "LETTERS",
+        "candies.reward": "You found all 5 candy canes! Tied to the last one is a token with a SNOWFLAKE and a gold border.",
+        "pipes.title": "The Candy Machine",
+        "pipes.instructions": ("The candy pipes are all twisted! Click a pipe piece to rotate it, and connect the "
+                               "machine on the left to the jar on the right."),
+        "pipes.hints": [
+            "Start at the machine and work one piece at a time: pink candy shows what is already connected.",
+            "The path goes up first, runs along the top, and then snakes down towards the jar.",
+            "From the machine: right, up, right, right, down, down, left, down, right, right, up, right.",
+        ],
+        "pipes.reward": "Candy pours into the jar... and out pops a token with a STAR and a red border!",
+        "pipes.moves": "Turns: {n}",
+        "piano.title": "The Music Box",
+        "piano.instructions": ("The music box is broken, but its sheet music is still here. Read the notes and play "
+                               "the tune on the piano (click the keys or use the keyboard)."),
+        "piano.hints": [
+            "Use the note guide on the left: compare how high each note sits on the lines.",
+            "Most of the song is one note: the one sitting on the bottom line (E).",
+            "Play: E E E, E E E, E G C D E. It's Jingle Bells!",
+        ],
+        "piano.reward": "The music box plays again! Inside it you find a token with a BELL and a green border.",
+        "piano.names": ["C", "D", "E", "F", "G", "A", "B", "C"],
+        "piano.guide": "Note guide",
+        "piano.song": "Music box song",
+        "piano.progress": "{n}/{total}",
+        "piano.wrong": "Wrong note! Start again from the beginning.",
+        "orders.title": "The Order Board",
+        "orders.instructions": ("Four elves each made one toy, but the order list got smudged. "
+                                "Use the clues to work out who made what!"),
+        "orders.hints": [
+            "Start with Holly: which toy runs on rails?",
+            "Pip has the shortest name, so Pip made the drum.",
+            "Pip: drum, Holly: train, Jingle: teddy bear, Tinsel: doll.",
+        ],
+        "orders.reward": "The orders are sorted! The head elf gives you a token with a TREE and a blue border.",
+        "orders.board": "Notes from the head elf",
+        "orders.clues": [
+            "Holly's toy runs on rails.",
+            "The drum was made by the elf with the shortest name.",
+            "Tinsel did not make the teddy bear.",
+        ],
+        "orders.note": "Click the buttons on the right to choose each elf's toy.",
+        "orders.toys": {"train": "Train", "teddy": "Teddy bear", "doll": "Doll", "drum": "Drum"},
+        "orders.incomplete": "Choose a toy for every elf first!",
+        "orders.wrong": "{n} of {total} are right... keep thinking!",
+        "exit2.title": "The Exit Door",
+        "exit2.instructions": "The door to the stable has a lock with four coloured symbol dials.",
+        "exit2.hints": [
+            "Each token you found has a coloured border and a symbol.",
+            "Set each dial to the symbol on the token of the same colour.",
+            "Gold: snowflake, red: star, blue: tree, green: bell.",
+        ],
+        "lock.open": "Open",
+        "lock.wrong": "The lock won't budge... check the symbols!",
+        "lock.opened": "OPEN!",
+        "lock.tokens": "Your tokens:",
+        "reindeer.title": "The Reindeer Team",
+        "reindeer.instructions": ("The reindeer must be harnessed in the right order. "
+                                  "Click each position to choose a reindeer, and follow the clues."),
+        "reindeer.hints": [
+            "Start with the clues that give an exact place: the front, and next to the sleigh.",
+            "Dasher is 1st and Blitzen is 5th. Comet goes right behind Dasher...",
+            "Dasher, Comet, Dancer, Cupid, Blitzen.",
+        ],
+        "reindeer.reward": "The team is ready! Comet, in position 2, gives you a RED HORSESHOE with the number 2.",
+        "reindeer.names": {"dasher": "Dasher", "dancer": "Dancer", "comet": "Comet", "cupid": "Cupid",
+                           "blitzen": "Blitzen"},
+        "reindeer.clues": [
+            "Blitzen likes to stand right next to the sleigh.",
+            "Dasher is the fastest, so he leads the team at the very front.",
+            "Comet always runs right behind Dasher.",
+            "Cupid doesn't like being in the middle.",
+        ],
+        "reindeer.front": "← front",
+        "reindeer.click": "Click a position to change the reindeer",
+        "reindeer.incomplete": "Put a reindeer in every position first!",
+        "reindeer.duplicate": "Each reindeer can only go in one place!",
+        "reindeer.wrong": "{n} of 5 are in the right place...",
+        "jugs.title": "The Water Trough",
+        "jugs.instructions": ("The reindeer are thirsty, but they must drink EXACTLY 4 litres. You only have a "
+                              "5-litre jug and a 3-litre jug, and the tap never runs dry."),
+        "jugs.hints": [
+            "You can pour one jug into the other until the other is full or the first is empty.",
+            "Fill the big jug and pour it into the small one: 2 litres are left in the big one...",
+            "Fill 5, pour into 3, empty 3, pour the 2 into 3, fill 5, top up the 3: 4 litres left!",
+        ],
+        "jugs.reward": "Exactly 4 litres! The reindeer drink happily and you find a GREEN BUCKET with a 4 painted on it.",
+        "jugs.fill": "Fill",
+        "jugs.empty": "Empty",
+        "jugs.pour_right": "Pour →",
+        "jugs.pour_left": "← Pour",
+        "jugs.goal": "Goal: exactly {n} litres in the BIG jug",
+        "jugs.name": "{n}-litre jug",
+        "jugs.moves": "Moves: {n}",
+        "memory.title": "The Letter Box",
+        "memory.instructions": "Each little door hides a drawing from a child's letter. Find all the matching pairs!",
+        "memory.hints": [
+            "Turn the cards over in order, row by row, and say out loud what you see.",
+            "Give each person one row to remember.",
+            "There's no penalty for wrong guesses: keep going!",
+        ],
+        "memory.reward": "All pairs found! Behind the last little door is a BLUE KEY with the number 7.",
+        "memory.pairs": "Pairs: {n}/{total}",
+        "memory.tries": "Tries: {n}",
+        "sleigh.title": "Santa's Sleigh",
+        "sleigh.instructions": "The sleigh's launch panel has three coloured levers. Set them correctly and take off!",
+        "sleigh.hints": [
+            "Each lever's colour matches an item you found in the stable.",
+            "Look at the numbers on the horseshoe, the bucket and the key.",
+            "Red 2, green 4, blue 7.",
+        ],
+        "sleigh.launch": "TAKE OFF!",
+        "sleigh.locked": "Some levers are still locked. Find the missing items!",
+        "sleigh.wrong": "The sleigh shudders... but doesn't take off!",
+        "sleigh.missing": "Locked",
+        "sleigh.liftoff": "Ho ho ho! Here we go!",
+        # texts changed for the three-room version
+        "intro.heading": "Christmas Eve, 10:30 PM",
+        "door.instructions": "A heavy wooden door with a 4-digit keypad. It leads deeper into Santa's workshop!",
+        "room.sign": "FACTORY",
+    },
+
+    # ================================================================ ESPAÑOL
+    "es": {
+        "hud.progress": "Sala {room}/{rooms}  ·  Retos {n}/{total}  ·  Pistas {h}",
+        "reward.close": "Clic para continuar",
+        "transition.enter": "¡Entrar!",
+        "transition.room": "Sala {n} de {total}",
+        "room0.name": "El Taller de Papá Noel",
+        "room0.toast": "¡Hagan clic en las cosas del taller para investigar!",
+        "room1.name": "La Fábrica de Juguetes",
+        "room1.intro": (
+            "La puerta del taller se abre... ¡pero no lleva al trineo! Detrás está la FÁBRICA DE JUGUETES, "
+            "llena de máquinas, cintas transportadoras y juguetes a medio hacer. Al fondo hay otra puerta, "
+            "con una extraña cerradura de símbolos de colores.\n\n"
+            "Exploren la fábrica y arreglen las máquinas... y abran bien los ojos: ¡los elfos escondieron "
+            "5 BASTONES DE CARAMELO en algún lugar de esta sala!"),
+        "room1.toast": "Exploren la fábrica... ¡y encuentren los 5 bastones de caramelo escondidos!",
+        "room1.exit": "La Puerta de Salida",
+        "room1.pipes": "La Máquina de Caramelos",
+        "room1.orders": "La Pizarra de Pedidos",
+        "room1.piano": "El Piano de la Caja de Música",
+        "room1.board": "PEDIDOS",
+        "room1.sign": "ESTABLO",
+        "room1.canes": "Bastones: {n}/{total}",
+        "room2.name": "El Establo de los Renos",
+        "room2.intro": (
+            "¡Llegaron al ESTABLO DE LOS RENOS! El trineo de Papá Noel está ahí mismo, cargado de regalos... "
+            "pero nada está listo: los renos no tienen el arnés puesto, tienen sed, y el panel de despegue "
+            "del trineo está bloqueado.\n\n¡Prepárenlo todo y despeguen antes de medianoche!"),
+        "room2.toast": "¡Preparen a los renos y el trineo para despegar!",
+        "room2.sleigh": "El Trineo de Papá Noel",
+        "room2.jugs": "El Bebedero",
+        "room2.memory": "El Buzón de Cartas",
+        "room2.reindeer": "Los Arneses de los Renos",
+        "room2.letters": "CARTAS",
+        "candies.reward": "¡Encontraron los 5 bastones! Atada al último hay una ficha con un COPO DE NIEVE y borde dorado.",
+        "pipes.title": "La Máquina de Caramelos",
+        "pipes.instructions": ("¡Las tuberías de caramelo están torcidas! Hagan clic en una pieza para girarla y "
+                               "conecten la máquina de la izquierda con el frasco de la derecha."),
+        "pipes.hints": [
+            "Empiecen desde la máquina, pieza por pieza: el caramelo rosa muestra lo que ya está conectado.",
+            "El camino primero sube, recorre la parte de arriba y luego baja zigzagueando hacia el frasco.",
+            "Desde la máquina: derecha, arriba, derecha, derecha, abajo, abajo, izquierda, abajo, derecha, derecha, arriba, derecha.",
+        ],
+        "pipes.reward": "¡El caramelo cae en el frasco... y sale una ficha con una ESTRELLA y borde rojo!",
+        "pipes.moves": "Giros: {n}",
+        "piano.title": "La Caja de Música",
+        "piano.instructions": ("La caja de música está rota, pero aquí está su partitura. Lean las notas y toquen "
+                               "la melodía en el piano (hagan clic en las teclas o usen el teclado)."),
+        "piano.hints": [
+            "Usen la guía de notas de la izquierda: comparen la altura de cada nota en las líneas.",
+            "Casi toda la canción es la misma nota: la que está sobre la línea de abajo (Mi).",
+            "Toquen: Mi Mi Mi, Mi Mi Mi, Mi Sol Do Re Mi. ¡Es Jingle Bells (Navidad, Navidad)!",
+        ],
+        "piano.reward": "¡La caja de música vuelve a sonar! Dentro encuentran una ficha con una CAMPANA y borde verde.",
+        "piano.names": ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do"],
+        "piano.guide": "Guía de notas",
+        "piano.song": "Canción de la caja de música",
+        "piano.progress": "{n}/{total}",
+        "piano.wrong": "¡Nota equivocada! Empiecen otra vez desde el principio.",
+        "orders.title": "La Pizarra de Pedidos",
+        "orders.instructions": ("Cuatro elfos hicieron un juguete cada uno, pero la lista de pedidos se borroneó. "
+                                "¡Usen las pistas para averiguar quién hizo qué!"),
+        "orders.hints": [
+            "Empiecen por Holly: ¿qué juguete va sobre vías?",
+            "Pip tiene el nombre más corto, así que Pip hizo el tambor.",
+            "Pip: tambor, Holly: tren, Jingle: osito, Tinsel: muñeca.",
+        ],
+        "orders.reward": "¡Pedidos ordenados! El elfo jefe les da una ficha con un ÁRBOL y borde azul.",
+        "orders.board": "Notas del elfo jefe",
+        "orders.clues": [
+            "El juguete de Holly va sobre vías.",
+            "El tambor lo hizo el elfo con el nombre más corto.",
+            "Tinsel no hizo el osito de peluche.",
+        ],
+        "orders.note": "Hagan clic en los botones de la derecha para elegir el juguete de cada elfo.",
+        "orders.toys": {"train": "Tren", "teddy": "Osito", "doll": "Muñeca", "drum": "Tambor"},
+        "orders.incomplete": "¡Primero elijan un juguete para cada elfo!",
+        "orders.wrong": "{n} de {total} están bien... ¡sigan pensando!",
+        "exit2.title": "La Puerta de Salida",
+        "exit2.instructions": "La puerta del establo tiene una cerradura con cuatro ruedas de símbolos de colores.",
+        "exit2.hints": [
+            "Cada ficha que encontraron tiene un borde de color y un símbolo.",
+            "Pongan en cada rueda el símbolo de la ficha del mismo color.",
+            "Dorada: copo de nieve, roja: estrella, azul: árbol, verde: campana.",
+        ],
+        "lock.open": "Abrir",
+        "lock.wrong": "La cerradura no se mueve... ¡revisen los símbolos!",
+        "lock.opened": "¡ABIERTA!",
+        "lock.tokens": "Sus fichas:",
+        "reindeer.title": "El Tiro de Renos",
+        "reindeer.instructions": ("Hay que enganchar a los renos en el orden correcto. Hagan clic en cada "
+                                  "posición para elegir un reno y sigan las pistas."),
+        "reindeer.hints": [
+            "Empiecen por las pistas que dicen un lugar exacto: delante de todo y junto al trineo.",
+            "Brioso va 1º y Relámpago 5º. Cometa va justo detrás de Brioso...",
+            "Brioso, Cometa, Bailarín, Cupido, Relámpago.",
+        ],
+        "reindeer.reward": "¡El tiro está listo! Cometa, en la posición 2, les da una HERRADURA ROJA con el número 2.",
+        "reindeer.names": {"dasher": "Brioso", "dancer": "Bailarín", "comet": "Cometa", "cupid": "Cupido",
+                           "blitzen": "Relámpago"},
+        "reindeer.clues": [
+            "A Relámpago le gusta ir justo al lado del trineo.",
+            "Brioso es el más rápido, así que va el primero de todos.",
+            "Cometa siempre corre justo detrás de Brioso.",
+            "A Cupido no le gusta ir en el medio.",
+        ],
+        "reindeer.front": "← delante",
+        "reindeer.click": "Hagan clic en una posición para cambiar el reno",
+        "reindeer.incomplete": "¡Primero pongan un reno en cada posición!",
+        "reindeer.duplicate": "¡Cada reno solo puede ir en un lugar!",
+        "reindeer.wrong": "{n} de 5 están en su lugar...",
+        "jugs.title": "El Bebedero",
+        "jugs.instructions": ("Los renos tienen sed, pero deben beber EXACTAMENTE 4 litros. Solo tienen una jarra "
+                              "de 5 litros y otra de 3 litros, y el grifo nunca se acaba."),
+        "jugs.hints": [
+            "Pueden verter una jarra en la otra hasta que la otra se llene o la primera se vacíe.",
+            "Llenen la grande y viértanla en la pequeña: quedan 2 litros en la grande...",
+            "Llenar 5, verter en 3, vaciar 3, pasar los 2 a la de 3, llenar 5, completar la de 3: ¡quedan 4!",
+        ],
+        "jugs.reward": "¡Exactamente 4 litros! Los renos beben felices y encuentran un CUBO VERDE con un 4 pintado.",
+        "jugs.fill": "Llenar",
+        "jugs.empty": "Vaciar",
+        "jugs.pour_right": "Verter →",
+        "jugs.pour_left": "← Verter",
+        "jugs.goal": "Objetivo: exactamente {n} litros en la jarra GRANDE",
+        "jugs.name": "Jarra de {n} litros",
+        "jugs.moves": "Movimientos: {n}",
+        "memory.title": "El Buzón de Cartas",
+        "memory.instructions": "Cada puertita esconde un dibujo de la carta de un niño. ¡Encuentren todas las parejas!",
+        "memory.hints": [
+            "Den vuelta las cartas en orden, fila por fila, y digan en voz alta lo que ven.",
+            "Que cada persona se encargue de recordar una fila.",
+            "Equivocarse no tiene castigo: ¡sigan intentándolo!",
+        ],
+        "memory.reward": "¡Todas las parejas! Detrás de la última puertita hay una LLAVE AZUL con el número 7.",
+        "memory.pairs": "Parejas: {n}/{total}",
+        "memory.tries": "Intentos: {n}",
+        "sleigh.title": "El Trineo de Papá Noel",
+        "sleigh.instructions": "El panel de despegue del trineo tiene tres palancas de colores. ¡Ajústenlas y despeguen!",
+        "sleigh.hints": [
+            "El color de cada palanca coincide con un objeto que encontraron en el establo.",
+            "Miren los números de la herradura, el cubo y la llave.",
+            "Roja 2, verde 4, azul 7.",
+        ],
+        "sleigh.launch": "¡DESPEGAR!",
+        "sleigh.locked": "Hay palancas bloqueadas. ¡Encuentren los objetos que faltan!",
+        "sleigh.wrong": "El trineo tiembla... ¡pero no despega!",
+        "sleigh.missing": "Bloqueada",
+        "sleigh.liftoff": "¡Jo, jo, jo! ¡Allá vamos!",
+        "intro.heading": "Nochebuena, 22:30",
+        "door.instructions": "Una pesada puerta de madera con un teclado de 4 dígitos. ¡Lleva al interior del taller!",
+        "room.sign": "FÁBRICA",
+    },
+}
+
+for _lang, _extra in MORE.items():
+    STRINGS[_lang].update(_extra)
 
 
 def get_lang():

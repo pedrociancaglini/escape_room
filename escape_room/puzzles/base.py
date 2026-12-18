@@ -202,18 +202,6 @@ class PuzzleScene(Scene):
                     (140, 150, 180), "bottomright", shadow=False)
 
     def draw_overlay(self, surf):
-        a = min(1.0, self.overlay_t / 0.4)
-        ui.dim(surf, 175 * a)
-        box = pygame.Rect(0, 0, 920, 540)
-        box.center = (C.WIDTH // 2, C.HEIGHT // 2 + 20)
-        ui.panel(surf, box, (18, 45, 30), 245, C.GOLD, 28, 4)
-        ui.text(surf, tr("puzzle.solved"), (box.centerx, box.top + 25), 72, C.GOLD, "midtop", bold=True, serif=True)
-        cy = box.top + 235
-        ui.glow(surf, (box.centerx, cy), 150, C.GOLD, 80)
-        if self.reward:
-            bob = math.sin(self.overlay_t * 3) * 6
-            ui.item(surf, self.reward, (box.centerx, int(cy + bob)), 150)
-        ui.paragraph(surf, self.reward_text, (box.left + 60, box.top + 340, box.width - 120, 130), 30,
-                     C.CREAM, align="center")
+        box = ui.reward_popup(surf, self.overlay_t, self.reward, self.reward_text, tr("puzzle.solved"))
         if self.overlay_t > 0.8:
             ui.text(surf, tr("puzzle.back_room"), (box.centerx, box.bottom - 30), 24, (190, 210, 200), "center")

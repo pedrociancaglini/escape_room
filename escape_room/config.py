@@ -8,8 +8,8 @@ WIDTH, HEIGHT = 1600, 900
 FPS = 60
 HUD_H = 60
 
-# How long the players have (the story starts at 11:00 PM, sleigh leaves at midnight).
-GAME_MINUTES = 60
+# How long the players have (the story starts at 10:30 PM, sleigh leaves at midnight).
+GAME_MINUTES = 90
 # Time penalty for every hint revealed.
 HINT_PENALTY_SECONDS = 60
 
@@ -48,5 +48,28 @@ CODE_ORDER = ["green", "gold", "red", "blue"]
 DOOR_CODE = "".join(str(ORNAMENTS[c]["digit"]) for c in CODE_ORDER)  # 4926
 CIPHER_SHIFT = 3  # "three French hens"
 
-# Puzzles that count towards progress (the door is the finale).
-PUZZLE_IDS = ["tree", "wreath", "cookies", "fireplace", "presents", "letter"]
+# ---------------------------------------------------------------- rooms
+# Puzzles of each room that count towards progress (each room also has an exit lock).
+ROOM_PUZZLES = [
+    ["tree", "wreath", "cookies", "fireplace", "presents", "letter"],  # 1. Santa's Workshop
+    ["pipes", "piano", "orders", "candies"],                           # 2. Toy Factory
+    ["reindeer", "jugs", "memory"],                                    # 3. Reindeer Stable
+]
+ROOM_EXITS = ["door", "exit2", "sleigh"]
+
+# Room 2: tokens (colour, symbol) and the symbol lock on the exit door.
+TOKENS = {
+    "tok_red": (RED, "star"),         # Candy Machine (pipes)
+    "tok_green": (GREEN, "bell"),     # Music Box (piano)
+    "tok_blue": (BLUE, "tree"),       # Order Board (logic)
+    "tok_gold": (GOLD, "snowflake"),  # 5 hidden candy canes
+}
+LOCK_SYMBOLS = ["star", "bell", "tree", "snowflake", "gift", "cane"]
+
+# Room 3: items (colour, digit) and the sleigh's three levers.
+STABLE_ITEMS = {
+    "horseshoe": (RED, 2),   # reindeer order (Comet is 2nd)
+    "bucket": (GREEN, 4),    # 4 litres of water
+    "key": (BLUE, 7),        # memory game
+}
+SLEIGH_LEVERS = ["horseshoe", "bucket", "key"]

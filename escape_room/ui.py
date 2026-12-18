@@ -279,6 +279,91 @@ def order_note(surf, rect):
         ornament(surf, (cx, rect.centery + r // 4), r, C.ORNAMENTS[key]["color"])
 
 
+def xmas_tree(surf, center, size):
+    x, y, s = center[0], center[1], size
+    pygame.draw.rect(surf, (110, 70, 35), (x - s * 0.07, y + s * 0.3, s * 0.14, s * 0.16))
+    for k, (top, half) in enumerate(((-0.42, 0.2), (-0.25, 0.3), (-0.06, 0.4))):
+        pygame.draw.polygon(surf, (35, 135, 65), [(x, y + top * s), (x - half * s, y + (top + 0.38) * s),
+                                                   (x + half * s, y + (top + 0.38) * s)])
+    star(surf, (x, y - s * 0.43), s * 0.1, C.GOLD)
+
+
+def snowflake(surf, center, size, color=(200, 230, 255)):
+    x, y = center
+    r = size * 0.45
+    w = max(2, int(size / 18))
+    for k in range(6):
+        a = math.radians(k * 60 - 90)
+        ex, ey = x + r * math.cos(a), y + r * math.sin(a)
+        pygame.draw.line(surf, color, (x, y), (ex, ey), w)
+        for f in (0.5, 0.75):
+            bx, by = x + r * f * math.cos(a), y + r * f * math.sin(a)
+            for side in (-1, 1):
+                b = a + side * math.radians(40)
+                pygame.draw.line(surf, color, (bx, by), (bx + r * 0.25 * math.cos(b), by + r * 0.25 * math.sin(b)), w)
+    pygame.draw.circle(surf, color, (int(x), int(y)), w + 1)
+
+
+def symbol(surf, name, center, size):
+    """Christmas symbols used by tokens, the symbol lock and the memory cards."""
+    cx, cy = int(center[0]), int(center[1])
+    if name == "star":
+        star(surf, (cx, cy), size * 0.45, C.GOLD, (180, 130, 30))
+    elif name == "bell":
+        bell(surf, (cx, cy + size * 0.04), size * 0.85)
+    elif name == "tree":
+        xmas_tree(surf, (cx, cy), size)
+    elif name == "snowflake":
+        snowflake(surf, (cx, cy), size)
+    elif name == "gift":
+        s = int(size * 0.6)
+        gift(surf, (cx - s // 2, cy - s // 2 + s // 8, s, s), C.RED, C.GOLD)
+    elif name == "cane":
+        candy_cane(surf, (cx, cy), size * 0.8)
+    elif name == "cookie":
+        cookie(surf, (cx, cy), size * 0.7)
+    elif name == "ornament":
+        ornament(surf, (cx, cy + size * 0.05), size * 0.32, C.BLUE)
+
+
+def token(surf, center, size, color, sym):
+    r = pygame.Rect(0, 0, size, size)
+    r.center = (int(center[0]), int(center[1]))
+    pygame.draw.rect(surf, (25, 30, 50), r, border_radius=size // 5)
+    pygame.draw.rect(surf, color, r, max(3, size // 12), border_radius=size // 5)
+    symbol(surf, sym, r.center, size * 0.7)
+
+
+def horseshoe(surf, center, size, color):
+    x, y = int(center[0]), int(center[1])
+    r = int(size * 0.42)
+    w = max(4, size // 6)
+    rect = pygame.Rect(x - r, y - r, 2 * r, 2 * r)
+    pygame.draw.arc(surf, color, rect, math.radians(-30), math.radians(210), w)
+    for a in (-30, 210):
+        ex = x + (r - w / 2) * math.cos(math.radians(a))
+        ey = y - (r - w / 2) * math.sin(math.radians(a))
+        pygame.draw.circle(surf, color, (int(ex), int(ey)), w // 2 + 1)
+
+
+def bucket(surf, center, size, color):
+    x, y, s = center[0], center[1], size
+    pygame.draw.arc(surf, (150, 150, 160), (x - s * 0.35, y - s * 0.55, s * 0.7, s * 0.6), 0, math.pi, 3)
+    body = [(x - s * 0.38, y - s * 0.25), (x + s * 0.38, y - s * 0.25), (x + s * 0.28, y + s * 0.42),
+            (x - s * 0.28, y + s * 0.42)]
+    pygame.draw.polygon(surf, color, body)
+    pygame.draw.polygon(surf, darken(color, 60), body, 3)
+    pygame.draw.ellipse(surf, (120, 190, 255), (x - s * 0.36, y - s * 0.31, s * 0.72, s * 0.14))
+
+
+def key_icon(surf, center, size, color):
+    x, y, s = center[0], center[1], size
+    pygame.draw.circle(surf, color, (int(x - s * 0.25), int(y)), int(s * 0.2), max(4, size // 10))
+    pygame.draw.line(surf, color, (x - s * 0.06, y), (x + s * 0.45, y), max(4, size // 10))
+    for dx in (0.25, 0.38):
+        pygame.draw.line(surf, color, (x + s * dx, y), (x + s * dx, y + s * 0.16), max(4, size // 10))
+
+
 def item(surf, item_id, center, size):
     """Draw an inventory item centred at `center`."""
     if item_id in C.ORNAMENTS:
@@ -292,6 +377,50 @@ def item(surf, item_id, center, size):
         r = pygame.Rect(0, 0, int(size * 2.2), int(size * 0.8))
         r.center = center
         order_note(surf, r)
+    elif item_id in C.TOKENS:
+        color, sym = C.TOKENS[item_id]
+        token(surf, center, int(size * 0.9), color, sym)
+    elif item_id in C.STABLE_ITEMS:
+        color, digit = C.STABLE_ITEMS[item_id]
+        draw = {"horseshoe": horseshoe, "bucket": bucket, "key": key_icon}[item_id]
+        draw(surf, (center[0] - size * 0.15, center[1]), int(size * 0.8), color)
+        text(surf, str(digit), (center[0] + size * 0.42, center[1]), int(size * 0.55), color, "center", bold=True)
+
+
+def item_placeholder(surf, item_id, center, size):
+    """Empty pocket slot for an item not found yet."""
+    col = (85, 75, 70)
+    if item_id == "order":
+        r = pygame.Rect(0, 0, int(size * 2.2), int(size * 0.8))
+        r.center = center
+        pygame.draw.rect(surf, col, r, 2, border_radius=6)
+        text(surf, "? ? ? ?", center, 30, (110, 100, 95), "center", bold=True, shadow=False)
+        return
+    if item_id in C.ORNAMENTS:
+        pygame.draw.circle(surf, col, center, size // 2 - 2, 2)
+    else:
+        r = pygame.Rect(0, 0, int(size * (1.3 if item_id in ("letter",) or item_id in C.STABLE_ITEMS else 0.9)),
+                        int(size * (0.85 if item_id == "letter" else 0.9)))
+        r.center = center
+        pygame.draw.rect(surf, col, r, 2, border_radius=8)
+    text(surf, "?", center, 34, (110, 100, 95), "center", bold=True, shadow=False)
+
+
+def reward_popup(surf, t, item_id, message, title):
+    """The 'Solved!' window showing the item the players just won."""
+    a = min(1.0, t / 0.4)
+    dim(surf, 175 * a)
+    box = pygame.Rect(0, 0, 920, 540)
+    box.center = (C.WIDTH // 2, C.HEIGHT // 2 + 20)
+    panel(surf, box, (18, 45, 30), 245, C.GOLD, 28, 4)
+    text(surf, title, (box.centerx, box.top + 25), 72, C.GOLD, "midtop", bold=True, serif=True)
+    cy = box.top + 235
+    glow(surf, (box.centerx, cy), 150, C.GOLD, 80)
+    if item_id:
+        bob = math.sin(t * 3) * 6
+        item(surf, item_id, (box.centerx, int(cy + bob)), 150)
+    paragraph(surf, message, (box.left + 60, box.top + 340, box.width - 120, 130), 30, C.CREAM, align="center")
+    return box
 
 
 def check_badge(surf, center, r=16):

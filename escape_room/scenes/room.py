@@ -1,4 +1,4 @@
-"""Santa's Workshop: the main room. Click objects to open their puzzles."""
+"""Room 1 - Santa's Workshop."""
 import math
 
 import pygame
@@ -8,36 +8,21 @@ from .. import ui
 from ..i18n import tr
 from ..puzzles import (CipherPuzzle, CookiePuzzle, DoorScene, LightsPuzzle, RiddlePuzzle,
                        SimonPuzzle, SliderPuzzle)
-from ..scene import Scene
+from .room_base import FLOOR_Y, INV_TOP, BaseRoom, Hotspot
 
-FLOOR_Y = 600
-INV_TOP = 790
 WINDOW = pygame.Rect(560, 105, 300, 215)
 TREE_X = 265
 STOCKING_X = (588, 710, 832)
 WREATH = (1090, 235)
 
 
-class Hotspot:
-    def __init__(self, pid, rect, label, scene_cls, visible=None):
-        self.pid = pid
-        self.rect = pygame.Rect(rect)
-        self.label_key = label
-        self.scene_cls = scene_cls
-        self.visible = visible or (lambda state: True)
+class WorkshopRoom(BaseRoom):
+    room_index = 0
+    pocket = [("red", 265, 76), ("green", 365, 76), ("gold", 465, 76), ("blue", 565, 76),
+              ("letter", 700, 64), ("order", 900, 95)]
 
-
-class RoomScene(Scene):
-    timer_running = True
-
-    def __init__(self, game):
-        super().__init__(game)
-        self.t = 0.0
-        self.hover = None
-        self.toast_t = 10.0 if game.state.elapsed < 3 else 0.0
-        self.garland = []
-        self.bg = self._build_background()
-        self.hotspots = [
+    def make_hotspots(self):
+        return [
             Hotspot("presents", (115, 585, 375, 130), "room.presents", SliderPuzzle),
             Hotspot("cookies", (970, 500, 155, 75), "room.cookies", CookiePuzzle),
             Hotspot("letter", (1135, 505, 115, 75), "room.letter", CipherPuzzle, lambda s: s.has("letter")),
@@ -47,32 +32,8 @@ class RoomScene(Scene):
             Hotspot("tree", (95, 75, 340, 510), "room.tree", SimonPuzzle),
         ]
 
-    # ================================================================= input
-    def hit(self, pos):
-        for hs in self.hotspots:
-            if hs.visible(self.game.state) and hs.rect.collidepoint(pos):
-                return hs
-        return None
-
-    def handle_event(self, e):
-        if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
-            hs = self.hit(e.pos)
-            if hs:
-                self.game.sounds.play("click")
-                self.toast_t = 0
-                self.game.push(hs.scene_cls(self.game))
-        elif e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
-            from .overlays import PauseScene
-            self.game.push(PauseScene(self.game))
-
-    def update(self, dt):
-        self.t += dt
-        if self.toast_t > 0:
-            self.toast_t -= dt
-        self.hover = self.hit(pygame.mouse.get_pos())
-
     # ============================================================ background
-    def _build_background(self):
+    def build_background(self):
         bg = pygame.Surface((C.WIDTH, C.HEIGHT))
         # wallpaper
         bg.fill((105, 28, 36))
@@ -191,16 +152,13 @@ class RoomScene(Scene):
             pygame.draw.circle(bg, C.WHITE, (x, 614), 5)
 
     # ============================================================ live parts
-    def _twinkle(self, i, speed=3.0):
-        return 0.5 + 0.5 * math.sin(self.t * speed + i * 1.9)
-
     def draw_tree_live(self, surf, solved):
         colors = [C.RED, C.GOLD, C.BLUE, C.GREEN, C.WHITE]
         i = 0
         for y, half in ((210, 45), (300, 80), (395, 115), (490, 150)):
             for k in range(5):
                 x = TREE_X - half + k * half / 2
-                b = self._twinkle(i)
+                b = self.twinkle(i)
                 col = ui.lerp_color((40, 40, 40), colors[i % 5], 0.35 + 0.65 * b)
                 pygame.draw.circle(surf, col, (int(x), int(y + abs(k - 2) * -6)), 5)
                 i += 1
@@ -243,7 +201,7 @@ class RoomScene(Scene):
             col = [C.RED, C.GOLD, C.GREEN, C.BLUE][i % 4]
             on = solved or i == 4
             if on:
-                b = self._twinkle(i, 4) if solved else 1
+                b = self.twinkle(i, 4) if solved else 1
                 ui.glow(surf, (x, y), 26, col, int(120 + 80 * b))
                 pygame.draw.circle(surf, ui.lighten(col, 40), (int(x), int(y)), 8)
             else:
@@ -283,43 +241,14 @@ class RoomScene(Scene):
             ui.gift(surf, (345, 610, 120, 95), C.GREEN, C.RED)
         ui.gift(surf, (210, 590, 70, 50), (150, 60, 170), C.GOLD)
 
-    def draw_inventory(self, surf, state):
-        ui.text(surf, tr("room.pocket"), (25, INV_TOP + 55), 28, C.GOLD, "midleft", bold=True)
-        for i, key in enumerate(C.ORNAMENT_ORDER):
-            center = (265 + i * 100, INV_TOP + 58)
-            if state.has(key):
-                ui.item(surf, key, center, 76)
-            else:
-                pygame.draw.circle(surf, (85, 75, 70), center, 36, 2)
-                ui.text(surf, "?", center, 34, (110, 100, 95), "center", bold=True, shadow=False)
-        center = (700, INV_TOP + 55)
-        if state.has("letter"):
-            ui.item(surf, "letter", center, 64)
-        else:
-            r = pygame.Rect(0, 0, 80, 54)
-            r.center = center
-            pygame.draw.rect(surf, (85, 75, 70), r, 2, border_radius=6)
-            ui.text(surf, "?", center, 34, (110, 100, 95), "center", bold=True, shadow=False)
-        note = pygame.Rect(790, INV_TOP + 22, 290, 70)
-        if state.has("order"):
-            ui.order_note(surf, note)
-        else:
-            pygame.draw.rect(surf, (85, 75, 70), note, 2, border_radius=6)
-            ui.text(surf, "? ? ? ?", note.center, 30, (110, 100, 95), "center", bold=True, shadow=False)
-        ui.text(surf, tr("room.investigate"), (C.WIDTH - 25, INV_TOP + 38), 24, C.CREAM, "midright")
-        ui.text(surf, tr("room.keys"), (C.WIDTH - 25, INV_TOP + 76), 20,
-                (170, 150, 130), "midright")
-
-    def draw(self, surf):
-        st = self.game.state
-        surf.blit(self.bg, (0, 0))
+    def draw_live(self, surf, st):
         # snow outside the window
         surf.set_clip(WINDOW.inflate(-20, -20))
         self.game.snow.draw(surf)
         surf.set_clip(None)
         for i, (x, y) in enumerate(self.garland):
             col = [C.RED, C.GOLD, C.GREEN, C.BLUE][i % 4]
-            b = self._twinkle(i, 2.5)
+            b = self.twinkle(i, 2.5)
             ui.glow(surf, (x, y + 8), 20, col, int(60 + 100 * b))
             pygame.draw.circle(surf, ui.lerp_color((50, 50, 50), col, 0.4 + 0.6 * b), (int(x), int(y + 8)), 7)
         self.draw_tree_live(surf, st.is_solved("tree"))
@@ -331,37 +260,3 @@ class RoomScene(Scene):
         pygame.draw.circle(surf, light, (1566, 360), 6)
         self.draw_table_items(surf, st)
         self.draw_presents(surf, st.is_solved("presents"))
-
-        for hs in self.hotspots:
-            if hs.visible(st) and st.is_solved(hs.pid):
-                ui.check_badge(surf, (hs.rect.right - 14, hs.rect.top + 14), 16)
-        if self.hover:
-            self.draw_hover(surf, self.hover, st)
-        self.draw_inventory(surf, st)
-        if self.toast_t > 0:
-            box = pygame.Rect(0, 0, 900, 70)
-            box.center = (C.WIDTH // 2, 120)
-            ui.panel(surf, box, alpha=int(230 * min(1, self.toast_t)), radius=18)
-            ui.text(surf, tr("room.toast"), box.center, 32, C.CREAM, "center", bold=True)
-
-    def draw_hover(self, surf, hs, st):
-        pulse = 0.5 + 0.5 * math.sin(self.t * 6)
-        overlay = pygame.Surface(hs.rect.size, pygame.SRCALPHA)
-        pygame.draw.rect(overlay, (255, 230, 150, int(25 + 25 * pulse)), overlay.get_rect(), border_radius=16)
-        surf.blit(overlay, hs.rect.topleft)
-        pygame.draw.rect(surf, C.GOLD, hs.rect, 3, border_radius=16)
-        if st.is_solved(hs.pid):
-            status, col = tr("room.solved"), (120, 240, 140)
-        else:
-            status, col = tr("room.inspect"), (210, 220, 240)
-        label = tr(hs.label_key)
-        f1, f2 = ui.font(30, True), ui.font(22)
-        w = max(f1.size(label)[0], f2.size(status)[0]) + 40
-        tip = pygame.Rect(0, 0, w, 78)
-        tip.midbottom = (hs.rect.centerx, hs.rect.top - 8)
-        if tip.top < C.HUD_H + 5:
-            tip.midtop = (hs.rect.centerx, hs.rect.bottom + 8)
-        tip.clamp_ip(pygame.Rect(5, 0, C.WIDTH - 10, C.HEIGHT))
-        ui.panel(surf, tip, alpha=235, radius=14)
-        ui.text(surf, label, (tip.centerx, tip.top + 8), 30, C.GOLD, "midtop", bold=True)
-        ui.text(surf, status, (tip.centerx, tip.bottom - 8), 22, col, "midbottom")

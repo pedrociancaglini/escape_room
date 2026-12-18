@@ -48,6 +48,7 @@ class DoorScene(PuzzleScene):
             self.game.sounds.play("unlock")
             self.game.state.mark_solved(self.pid)
             self.open_t = 0.0
+            self.msg_t = 0.0
         else:
             self.fail(tr("door.wrong"))
             self.code = ""
@@ -78,7 +79,7 @@ class DoorScene(PuzzleScene):
         if self.open_t is not None:
             self.open_t += dt
             if self.open_t > 2.2:
-                self.game.win()
+                self.game.next_room()
 
     def draw_door(self, surf):
         door = pygame.Rect(140, 255, 300, 470)

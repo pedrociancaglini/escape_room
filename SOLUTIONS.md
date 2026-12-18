@@ -2,7 +2,9 @@
 
 Don't show this to the players!
 
-## The big picture
+## Room 1: Santa's Workshop
+
+### The big picture
 
 | Puzzle (room object) | Reward |
 |---|---|
@@ -14,7 +16,7 @@ Don't show this to the players!
 | Santa's Letter | 📝 The order of the colours: **green, gold, red, blue** |
 | **Door code** | **4 9 2 6** |
 
-## Each puzzle
+### Each puzzle
 
 **The Twinkling Tree (memory game)**: Press Start, watch the ornaments flash, and repeat the pattern by clicking them or pressing 1–4.
 There are 4 rounds (3, 4, 5 and 6 flashes). A mistake replays the same pattern with no penalty. The pattern is random each game.
@@ -44,7 +46,40 @@ JUHHQ, JROG, UHG, EOXH   →  GREEN, GOLD, RED, BLUE
 
 Type **green, gold, red, blue** to confirm.
 
-**The Door**: green 4, gold 9, red 2, blue 6 → **4926**.
+**The Door**: green 4, gold 9, red 2, blue 6 → **4926**. The door leads to room 2.
+
+## Room 2: The Toy Factory
+
+| Puzzle | Reward |
+|---|---|
+| Candy Machine (pipes) | red token with a **star** |
+| Music Box (piano) | green token with a **bell** |
+| Order Board (logic) | blue token with a **tree** |
+| 5 hidden candy canes | gold token with a **snowflake** |
+| **Exit lock** (dials left to right: gold, red, blue, green) | **snowflake, star, tree, bell** |
+
+* **Pipes**: rotate the pieces so the candy runs from the machine to the jar. From the machine the path goes:
+  right, up, right, right, down, down, left, down, right, right, up, right. Pink candy shows the connected part.
+* **Music box**: play E E E, E E E, E G C D E (Mi Mi Mi, Mi Mi Mi, Mi Sol Do Re Mi): the start of Jingle Bells.
+  Keyboard keys A S D F G H J K also work. A wrong note restarts the tune.
+* **Order board**: Pip: drum, Holly: train, Jingle: teddy bear, Tinsel: doll.
+* **Candy canes**: on the toy shelf next to the train, on the bottom-right corner of the chalkboard,
+  on the floor to the right of the exit door, on the floor bottom-left, and up near the ceiling above the top shelf.
+
+## Room 3: The Reindeer Stable
+
+| Puzzle | Reward |
+|---|---|
+| Reindeer Harness (order) | red horseshoe **2** |
+| Water Trough (jugs) | green bucket **4** |
+| Letter Box (memory) | blue key **7** |
+| **Sleigh panel** | levers red **2**, green **4**, blue **7** → take off and win! |
+
+* **Reindeer** (front → sleigh): Dasher, Comet, Dancer, Cupid, Blitzen
+  (Spanish: Brioso, Cometa, Bailarín, Cupido, Relámpago).
+* **Jugs**: fill 5 → pour into 3 → empty 3 → pour (2 L) into 3 → fill 5 → pour into 3 → **4 L** left in the big jug.
+* **Memory**: just find all 8 pairs (the cards are shuffled every time). Wrong guesses cost nothing.
+* Each sleigh lever stays locked until you have the item of its colour.
 
 ## 🇪🇸 Spanish version (Respuestas en español)
 
